@@ -1,3 +1,3 @@
 * Output-Log des Programms
- * Ausgeführte Schritte
+  * Ausgeführte Schritte
 ** 
