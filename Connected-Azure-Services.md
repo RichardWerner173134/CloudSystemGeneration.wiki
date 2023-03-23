@@ -1,0 +1,12 @@
+# Microsoft Azure Cloud - Generate connected Services
+Dieses Projekt erlaubt es einem Nutzer, mit wenig Aufwand ein funktionierendes System in der Azure Cloud auzusetzen. 
+Das erzeugte System erlaubt es, einfach Ressourcen in der Cloud anzulegen und automatisch generierten Code zu deployen. 
+
+## Inhaltsangabe
+[Subpage1](https://github.com/RichardWerner173134/CloudSystemGeneration/wiki/Test-Subpage1)
+1. [Einleitende Worte](/specification/userguide/introduction.md)
+2. [Installation](/specification/userguide/installation.md)
+3. [Grundlagen zur Microsoft Azure Cloud](/specification/userguide/azure-basics.md)
+4. [Verwendung des Programms](/specification/userguide/program-usage.md)
+5. [Interpretation der Ergebnisse](./specification/userguide/program-output.md)
+6. [Impressum](userguide/impressum.md)
