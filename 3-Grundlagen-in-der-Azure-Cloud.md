@@ -3,5 +3,5 @@
   * Subscription
   * ResourceGroup
   * Ressourcenebene
-  * Serverless Functions
-  * Microservice-Architekturen 
+* Serverless Functions
+* (typische) Microservice-Architekturen
