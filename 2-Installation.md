@@ -26,4 +26,4 @@ Nachdem die Anmeldung erfolgt ist, kann man sich unter [portak.azure.com](portal
 Um die Anwendung korrekt nutzen zu können, müssen Powershell und das eben angelegte Konto verbunden werden. Das ist möglich, indem man eine Powershell-Konsole öffnet und folgenden Befehl ausführt:
 'Connect-AzAccount'
 Danach öffnet sich ein Authentifizierungsdialog, bei dem man sich mit dem angelegten Azure-Konto authentifiziert. Danach wählt Azure Powershell automatisch die korrekte Subscription aus. Der Konsolenoutput sollte so aussehen: <br>
-![Connect-AzConnet](Connect-AzAccount.PNG)
+![Connect-AzConnet](images/Connect-AzAccount.PNG)
