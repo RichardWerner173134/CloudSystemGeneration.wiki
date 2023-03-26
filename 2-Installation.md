@@ -13,17 +13,19 @@ Der generierte Azure Functions Code bildet ein Maven Projekt. Um das generieren,
 Die Anwendung ist in Java implementiert. Damit die Anwendung auf dem Hostsystem ausgeführt werden kann, muss ein Java Runtime Environment installiert sein. Java 11 ist empfohlen. Da der generierte Code lokal betrachtet werden und gegebenenfalls angepasst werden kann, ist empfohlen ein Java Development Kit zu installieren. Hinweise zur Installation sind hier zu finden: [Java Development Kit](https://www.oracle.com/de/java/technologies/javase/jdk11-archive-downloads.html)
   
 # Hinweise zur Einrichtung der Software
-  * Azure Konto (Testlizenz, Studentenlizenz, Erklärung der Vorgehensweise, Beschreibung "Keine Angst vor Kostenfallen...")<br>
+
+## Neues Microsoft Azure Konto anlegen
 Damit Ressourcen in der Cloud angelegt werden können, wird ein Konto in der Azure Cloud benötigt. Für den Einstieg in die Cloud bietet Microsoft neuen Kunden zwei verschiedene Möglichkeiten an, sich in Azure auszuprobieren: 
-  * Neue Kunden erhalten einen Account mit 200$ Guthaben.
-  * Studenten erhalten einen kostenlosen Account mit 100$ Guthaben. 
-Beide Modelle erlauben die kostenlose Nutzung der Azure Cloud. Die Auswahl an verwendbaren Diensten ist zwar eingeschränkt, jedoch sind sehr viele Dienste in dieser Auswahl enthalten.
-    [Kostenloses Azure Konto](https://azure.microsoft.com/de-de/free/)
-    [Kostenloses Azure Konto für Studenten](https://azure.microsoft.com/de-de/free/students/)
-  * Azure Subscription <br>
-Nachdem die Anmeldung erfolgt ist, kann man sich unter [portak.azure.com](portal.azure.com) anmelden. In der Suchleiste kann man nun nach 'subscriptions' suchen. In der nun angezeigten Ansicht sollte die kostenlose Lizenz eingetragen sein (zum Beispiel 'Azure for Students' mit zugehöriger ID). 
-  * Verbindung von Azure und Powershell <br>
+  * Studenten erhalten einen kostenlosen Account mit 100$ Guthaben: [Hier](https://azure.microsoft.com/de-de/free/students/)
+  * Neue Kunden erhalten einen Account mit 200$ Guthaben: [Hier](https://azure.microsoft.com/de-de/free/)
+
+Beide Modelle erlauben die kostenlose Nutzung der Azure Cloud. Die Auswahl an verwendbaren Diensten ist zwar eingeschränkt, jedoch sind sehr viele Dienste in dieser Auswahl enthalten. Das Guthaben kann verbraucht werden Nach Verbrauch des Guthaben entstehen keine automatischen Kosten. Man muss danach neues Guthaben beantragen. Das sollte jedoch kein Problem darstellen, da bei Verwendung der Anwendung kaum Gebühren entstehen.
+
+## Subscription mit Azure Powershell Modul verbinden  
+
+Nachdem die Anmeldung erfolgt ist, kann man sich unter [portal.azure.com](portal.azure.com) anmelden. In der Suchleiste kann man nun nach `subscriptions` suchen. In der nun angezeigten Ansicht sollte die kostenlose Lizenz eingetragen sein (zum Beispiel 'Azure for Students' mit zugehöriger ID). 
+
 Um die Anwendung korrekt nutzen zu können, müssen Powershell und das eben angelegte Konto verbunden werden. Das ist möglich, indem man eine Powershell-Konsole öffnet und folgenden Befehl ausführt:
-'Connect-AzAccount'
+`Connect-AzAccount`
 Danach öffnet sich ein Authentifizierungsdialog, bei dem man sich mit dem angelegten Azure-Konto authentifiziert. Danach wählt Azure Powershell automatisch die korrekte Subscription aus. Der Konsolenoutput sollte so aussehen: <br>
 ![Connect-AzConnet](images/Connect-AzAccount.PNG)
