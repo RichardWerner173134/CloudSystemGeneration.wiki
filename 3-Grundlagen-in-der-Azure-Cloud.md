@@ -14,9 +14,9 @@ Cloudsysteme können in verschiedenen Hinsichten klassifiziert werden. Eine ausf
 
 ### Cloudtechnologien für Entwickler von Microservices
 
-Die Frage nach der Entscheidung, ob ein Problem eher mit einem monolithischem System oder in einem Microservice-System gelöst werden soll, soll hier nicht beantwortet werden. Jedoch geht der Trend klar in Richtung Microservicearchitektur. Cloudsysteme bieten für Implementierungen von Cloudsystemen mittlerweile viele Unterstützungstools und Hilfestellungen.
+Die Frage nach der Entscheidung, ob ein Problem eher mit einem monolithischem System oder in einem Microservice-System gelöst werden soll, soll hier nicht beantwortet werden. Jedoch geht der Trend klar in Richtung Microservicearchitektur. Cloudsysteme bieten für Implementierungen von Microservicelandschaften mittlerweile viele Unterstützungstools und Hilfestellungen.
 
-Nach starker Vereinfachung kann man Microservice-Komponenten in drei Hauptkomponentenklassen unterteilen:
+Nach starker Vereinfachung kann man Microservice-Komponenten in drei Gruppen unterteilen:
 
 * Compute: Services, die etwas berechnen
 * Datenspeicher: Services, die etwas speichern
