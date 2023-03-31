@@ -1,6 +1,6 @@
 # Grundlagen in der Azure Cloud
 
-Der Nutzer der Anwendung sollte ausgewählte Konzepte im Umgang mit Cloud-Systemen verstehen. Zuerst werden hier Konzepte erklärt, die vom Cloudanbieter unabhängig sind. Danach werden die Azure-spezifische Grundlagen erläutert. 
+Der Nutzer von AzureLaunch sollte ausgewählte Konzepte im Umgang mit Cloud-Systemen verstehen. Zuerst werden hier Konzepte erklärt, die vom Cloudanbieter unabhängig sind. Danach werden die Azure-spezifische Grundlagen erläutert. 
 
 ## Ressource
 
@@ -38,7 +38,7 @@ So könnte beispielsweise eine Verwaltungsgruppe für das gedachte ProjektX exis
 
 ![](images/ResourceHierarchyExample.png)
 
-Für die Verwendung der Anwendung ist diese obere Ebene der Verwaltungsgruppen nicht relevant, da die kostenlosen Lizenzen auf Ebene der Subscription arbeiten. Eine ausführliche Beschreibung ist [hier](https://learn.microsoft.com/de-de/azure/cloud-adoption-framework/ready/azure-setup-guide/organize-resources) zu finden.
+Für die Verwendung von AzureLaunch ist diese obere Ebene der Verwaltungsgruppen nicht relevant, da die kostenlosen Lizenzen auf Ebene der Subscription arbeiten. Eine ausführliche Beschreibung ist [hier](https://learn.microsoft.com/de-de/azure/cloud-adoption-framework/ready/azure-setup-guide/organize-resources) zu finden.
 
 ### Azure Resource Manager
 

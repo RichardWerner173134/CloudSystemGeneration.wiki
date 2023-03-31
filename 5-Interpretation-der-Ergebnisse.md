@@ -1,8 +1,8 @@
 
-In diesem Kapitel wird beschrieben, welche Ergebnisse die Anwendung dem Ntuzer bietet und wie diese zu interpretieren sind.
+In diesem Kapitel wird beschrieben, welche Ergebnisse AzureLaunch dem Nutzer bietet und wie diese zu interpretieren sind.
 
 # Überblick
-Nachdem die Anwendung korrekt gestartet und ausgeführt wurde stehen dem Nutzer verschiedene Informationen zur Verfügung, um die Ergebnisse zu bewerten und zu verstehen.
+Nachdem AzureLaunch korrekt gestartet und ausgeführt wurde stehen dem Nutzer verschiedene Informationen zur Verfügung, um die Ergebnisse zu bewerten und zu verstehen.
 
 Auf der Kommandozeile wird während der Ausführung jeder Schritt in verkürzter Form dargestellt. Die Zwischenergebnisse sind in ausführlicher Form im `%temp%`-Verzeichnis in einer Log-Datei ausfgelistet. Außerdem sind in demselben Verzeichnis die generierten Functionapp-Projekte enthalten. Im Azure Portal kann sich der Nutzer die generierten Ergebnisse anschauen. Außerdem können die generierten Functionapps je nach Deploymentmodus lokal oder im Portal getestet werden.
 
@@ -73,11 +73,11 @@ Das Azure Portal ist über folgende URL erreichbar: `portal.azure.com` . Nachdem
 
 `![](/images/demo-portal)` TODO
 
-Die für die Verwendung der Anwendung wichtigen Untermenüs sind `Resource groups` und `Azure Active Directore`. Die Sidebar erlaubt eine freie Navigation innerhalb der Ressourcen und allen verfügbaren Azure-Services.
+Die für die Verwendung von AzureLaunch wichtigen Untermenüs sind `Resource groups` und `Azure Active Directore`. Die Sidebar erlaubt eine freie Navigation innerhalb der Ressourcen und allen verfügbaren Azure-Services.
 
 ### Überprüfung der angegebenen Ressourcen
 
-Für die Ausführung der Anwendung wurde ein Name für eine Ressourcengruppe angegeben. Um diese zu finden, navigiere zu `Resource groups`. Dort sind alle Ressourcengruppen in der aktiven Subscription angegeben. In der Übersicht sollte der angegebene Name `example-resourcegroupname` aufgeführt sein. Darüber hinaus gibt es in Azure Default-Ressourcengruppen, die hier zwar nicht verwendet wurden. Diese können ignoriert werden.
+Für die Ausführung von AzureLaunch wurde ein Name für eine Ressourcengruppe angegeben. Um diese zu finden, navigiere zu `Resource groups`. Dort sind alle Ressourcengruppen in der aktiven Subscription angegeben. In der Übersicht sollte der angegebene Name `example-resourcegroupname` aufgeführt sein. Darüber hinaus gibt es in Azure Default-Ressourcengruppen, die hier zwar nicht verwendet wurden. Diese können ignoriert werden.
 ![Portal Resourcengruppen](images/demo-portal/demo-portal-resourcegroups.png) 
 
 Per Klick auf die gewünschte Ressourcengruppe navigiert man zu einer Ansicht, die alle in dieser Ressourcengruppe vorhandenen Ressourcen auflistet. Hier sind unsere Servicebusse und unsere Functionapps enthalten.
@@ -131,7 +131,7 @@ Es gibt noch eine Ressource vom Typ `App Service plan`. Es ist möglich, Functio
 
 ## Testen der Functionapp Ressourcen
 
-Je nachdem, ob wir die Anwendung mit normalen oder lokalem Deploymentmodus gestartet haben, müssen wir die Ressourcen anders testen.
+Je nachdem, ob wir AzureLaunch mit normalen oder lokalem Deploymentmodus gestartet haben, müssen wir die Ressourcen anders testen.
 
 ### Normaler Deploymentmodus
 
@@ -208,7 +208,7 @@ Der Aufruf des Triggers für die Http-Schnittstelle erfolgt ebenfalls über den 
 
 ## Betrachtung der generierten Functionapp Projekte 
 
-Nachdem die Anwendung ausgeführt wurde, sind die generierten Projekte im Tempverzeichnis zu finden. Das Tempverzeichnis findest du im Dateiexplorer, wenn du `%temp%` in die Kopfzeile eingibst und bestätigst. In diesem Verzeichnis gibt es einen Ordner `azure-generated-files`. 
+Nachdem AzureLaunch ausgeführt wurde, sind die generierten Projekte im Tempverzeichnis zu finden. Das Tempverzeichnis findest du im Dateiexplorer, wenn du `%temp%` in die Kopfzeile eingibst und bestätigst. In diesem Verzeichnis gibt es einen Ordner `azure-generated-files`. 
 
 In diesem Ordner befinden sich für jede Functionapp ein Ordner sowie eine Datei `logOutput.txt`. 
 
@@ -234,4 +234,4 @@ Während der Ausführung per Kommandozeile werdem dem Nutzer die einzelnen Schri
 
 Im Tempverzeichnis befindet sich die Date `logOutput.txt`. Hier sind die Schritte ausführlich aufgeschlüsselt. Falls der Schritt ein Befehl war, der in Powershell ausgeführt wurde, ist dessen Log und eventuelle Fehler ebenfalls enthalten.
 
-Falls die Ausführung der Anwendung abbricht, kann hier eine genauere Untersuchung der Fehlerursache vorgenommen werden.
+Falls die Ausführung von AzureLaunch abbricht, kann hier eine genauere Untersuchung der Fehlerursache vorgenommen werden.
