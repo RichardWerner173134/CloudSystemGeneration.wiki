@@ -8,7 +8,8 @@ Auf der Kommandozeile wird während der Ausführung jeder Schritt in verkürzter
 
 Wir gehen für die Betrachtung der Ergebnisse davon aus, dass folgender Input verwendet wurde:
 
-`{
+```json
+{
 	"appConfig": {
 		"localDeploymentOnly": false
 	},
@@ -55,7 +56,8 @@ Wir gehen für die Betrachtung der Ergebnisse davon aus, dass folgender Input ve
 			}
 		]
 	}
-}`
+}
+```
 
 Hier sind vier Komponenten angegeben: 
 * 1 Servicebus, der per Publish-Subscript Nachrichten verteilen kann
@@ -68,14 +70,15 @@ Hier sind vier Komponenten angegeben:
 Das Azure Portal ist eine grafische Oberfläche, die dem Anwender erlaubt, alle Ressourcen zu verwalten. Ausführliche Informationen zum Azure Portal sind [hier](https://learn.microsoft.com/de-de/azure/azure-portal/azure-portal-overview) zu finden.
 
 Das Azure Portal ist über folgende URL erreichbar: `portal.azure.com` . Nachdem sich der Nutzer erfolgreich authentifiziert hat, sollte die Seite so aussehen:
-TODO
+
+`![](/images/demo-portal)` TODO
 
 Die für die Verwendung der Anwendung wichtigen Untermenüs sind `Resource groups` und `Azure Active Directore`. Die Sidebar erlaubt eine freie Navigation innerhalb der Ressourcen und allen verfügbaren Azure-Services.
 
 ### Überprüfung der angegebenen Ressourcen
 Für die Ausführung der Anwendung wurde ein Name für eine Ressourcengruppe angegeben. Um diese zu finden, navigiere zu `Resource groups`. Dort sind alle Ressourcengruppen in der aktiven Subscription angegeben. In der Übersicht sollte der angegebene Name `example-resourcegroupname` aufgeführt sein. Darüber hinaus gibt es in Azure Default-Ressourcengruppen, die hier zwar nicht verwendet wurden. Diese können ignoriert werden.
 
-TODO 
+![](/images/demo-portal/demo-portal-resourcegroups.png) 
 
 Per Klick auf die gewünschte Ressourcengruppe navigiert man zu einer Ansicht, die alle in dieser Ressourcengruppe vorhandenen Ressourcen auflistet. Hier sind unsere Servicebusse und unsere Functionapps enthalten. 
 
@@ -127,12 +130,13 @@ Je nachdem, ob wir die Anwendung mit normalen oder lokalem Deploymentmodus gesta
 
 Nach Ausführung im normalen Deploymentmodus möchten wir nun unser System testen. Dazu schauen wir uns nacheinander alle drei im Graphen hinterlegten Kanten an.
 
-`
+```json
 {
 	"node1": "example-subscription",
 	"node2": "exampletutorialfuncapp1",
 	"type": "read"
-}`
+}
+```
 
 Hier wollten wir eine Functionapp mit dem Namen `exampletutorialfuncapp1`, die getriggert wird, sobald über die Subscription `example-subscription` eine Nachricht vorhanden ist. Diese wird von der Functionapp konsumiert, ist nach der Verarbeitung also nicht mehr auf dem Servicebus.
 
@@ -150,21 +154,25 @@ Unsere Functionapp wurde also wie erwartet von einer einkommenden Nachricht getr
 
 Nun wollen wir diese Kante testen:
 
-`{
+```json
+{
 	"node1": "example-queue",
 	"node2": "exampletutorialfuncapp1",
 	"type": "read"
-}`
+}
+```
 
 Um den zweiten Servicebus zu testen gehst du genauso vor. Navigiere in einem Tab in der `exampletutorialfuncapp1` zur Function `trigger2` und öffne den Log. Im zweiten Tab navigierst du zum Service Bus Explorer der `example-queue` und sendest eine beliebige Nachricht. Im Log der Function sollte diese ebenfalls auftauchen.
 
 Jetzt wollen wir die letzte Kante testen.
 
-`{
+```json
+{
 	"node1": "exampletutorialfuncapp1",
 	"node2": "exampletutorialfuncapp2",
 	"type": "http-get"
-}`
+}
+```
 
 `exampletutorialfuncapp1` soll hier `exampletutorialfuncapp2` per http-get aufrufen. Öffne zum Testen die Functionapps in einem eigenen Tab. Die `exampletutorialfuncapp1` hat einen Trigger mit dem Namen `client1`. Dieser Trigger sendet bei Aktivierung einen Request an `exampletutorialfuncapp2`. Im Trigger gibt es den Button `Get Function Url`. Kopiere diese und öffne diese in einem neuen Tab im Browser. Es sollte folgende Antwort zu sehen sein: TODO
 
@@ -176,6 +184,8 @@ Du hast einen Get Request an `https://exampletutorialfuncapp1.azurewebsites.net/
 Beide Functionapps sind also über diese Schnittstelle miteinander verbunden.
 
 ### Lokaler Deploymentmodus
+
+
 
 ## Betrachtung der generierten Functionapp Projekte 
 
