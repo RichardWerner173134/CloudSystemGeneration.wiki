@@ -197,32 +197,41 @@ Beide Functionapps sind also über diese Schnittstelle miteinander verbunden.
 
 ### Lokaler Deploymentmodus
 
+Das Testen im lokalen Deploymentmodus erfolgt nur teilweise über das Portal. Das Senden der Servicebus Nachrichten ist identisch mit der beschriebenen Vorgehensweise.
 
+Im lokalen Deploymentmodus öffnet sich für beide Functionapps jeweils eine Powershell, in der die generierten Anwendungen gestartet werden.
+
+Man sieht hier auch die angebotenen Endpunkte. Nachdem beide Anwendungen erfolgreich gestartet worden, können die Nachrichten auf den Servicebus gelegt werden. Anstatt im Portal nach dem Function Log zu suchen, sieht man den Log im geöffneten Log Powershell Fenster.
+
+Der Aufruf des Triggers für die Http-Schnittstelle erfolgt ebenfalls über den Browser (oder natürlich per Postman). Die zu verwendende URL ist nach Start der Anwendung zu sehen. Für denselben Aufruf, den wir im normalen Deploymentmodus ausgeführt haben, wird der `client1` Endpunkt gewählt. 
+![Lokaler Deploymentmodus - Startup](images/test-local-deploymentmode/test-local-deploymentmode-powershell-startup.PNG)
 
 ## Betrachtung der generierten Functionapp Projekte 
+
+Nachdem die Anwendung ausgeführt wurde, sind die generierten Projekte im Tempverzeichnis zu finden. Das Tempverzeichnis findest du im Dateiexplorer, wenn du `%temp%` in die Kopfzeile eingibst und bestätigst. In diesem Verzeichnis gibt es einen Ordner `azure-generated-files`. 
+
+In diesem Ordner befinden sich für jede Functionapp ein Ordner sowie eine Datei `logOutput.txt`. 
+
+Beide Projektordner können mit einer Entwicklungsumgebung geöffnet werden. Das Projekt für `exampletutorialfuncapp1` sieht so aus:
+![Project Functionapp1](images/generated-code/Functionapp1%20-%20project.PNG)
+
+Im Source-Verzeichnis befindet sich der Code für die Functions. Beachte die (von IDEA IntelliJ gelb dargestellten) Annotationen. Die Annotation `@FunctionName` über der Funktionssignatur enthält einen innerhalb des Projekts eindeutigen Namen. Die Annotationen für die Trigger zeigen, welchen Triggertyp verwendet wird.
+
+Die Datei `pom.xml` im Rootverzeichnis ist ebenfalls interessant. Die Datei definiert ein Maven-Projekt. Hier stehen Metadaten des Projekts (`<groupId>, <artifactId>, <version>, ...`), Abhängigkeiten (`<dependency>`) und auch Informationen über das Deployment. Für das Deployment wird das Plugin `azure-functions-maven-plugin` verwendet. Unter build -> plugins -> azure-functions-maven-plugin siehst du, wie zum Beispiel Ressourcengruppenname und Appserviceplanname angegeben werden.
+
+Im XML-Tag `appSettings` sind die Verbindungen angegeben, die Functionapp1 braucht, um mit anderen Komponenten zu kommunizieren. Die Verbindungen sind als Key-Value Paare abgelegt.
+
+Für das Deployment werden diese Verbindungen aus der `pom.xml` verwendet. Für das lokale Betreiben der Functionapps wird die Datei `local.settings.json` verwendet. Diese Datei befindet sich im Rootverzeichnis des Functionapp-Projekts.
 
 ## Logs
 
 ### Kurzer Log auf der Kommandozeile
 
+Während der Ausführung per Kommandozeile werdem dem Nutzer die einzelnen Schritte geloggt. Ein solcher Schritt beginnt mit `Taskname: ` und enthält eine kurze Beschreibung des Tasks, sowie einen ExitCode.
+
+
 ### Ausführlicher Log im Tempverzeichnis
 
+Im Tempverzeichnis befindet sich die Date `logOutput.txt`. Hier sind die Schritte ausführlich aufgeschlüsselt. Falls der Schritt ein Befehl war, der in Powershell ausgeführt wurde, ist dessen Log und eventuelle Fehler ebenfalls enthalten.
 
-
-
-
-
-* Output-Log des Programms
-  * Ausgeführte Schritte
-  * Zeitliche Abfolge
-* Aufgliederung der ausgeführten Schritte
-  * Lesen des Inputs
-  * Generierung der Non-Compute Ressourcen
-  * Abfragen der benötigten Werte für die Kanten (ConnectionString eines ServicesBus, falls Kante zu einer Function besteht)
-  * Generierung der Non-Compute Ressourcen
-    * Code-Generierung (Maven Projekt), Einbauen der Kanten (Trigger-Code, Verbindungsvariablen)
-    * Bauen des Projektes
-    * Deployment des Projektes
-* Ausführlicher Log des Outputs
-* Betrachtung im lokalen Ausführungsmodus
-* Betrachtung im deployenden Ausführungsmodus
+Falls die Ausführung der Anwendung abbricht, kann hier eine genauere Untersuchung der Fehlerursache vorgenommen werden.
