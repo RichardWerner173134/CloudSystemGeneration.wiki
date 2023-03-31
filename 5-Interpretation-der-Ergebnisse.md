@@ -245,10 +245,12 @@ Für das Deployment werden diese Verbindungen aus der `pom.xml` verwendet. Für 
 
 ### Kurzer Log auf der Kommandozeile
 
-Während der Ausführung per Kommandozeile werdem dem Nutzer die einzelnen Schritte geloggt. Ein solcher Schritt beginnt mit `Taskname: ` und enthält eine kurze Beschreibung des Tasks, sowie einen ExitCode.
+Während der Ausführung per Kommandozeile werdem dem Nutzer die einzelnen Schritte geloggt. Ein solcher Schritt beginnt mit `PSTaskname: ` für einen PowershellTask oder `JTaskname` für einen JavaTask und enthält eine kurze Beschreibung des Tasks, sowie einen ExitCode.
 
 ### Ausführlicher Log im Tempverzeichnis
 
 Im Tempverzeichnis befindet sich die Date `logOutput.txt`. Hier sind die Schritte ausführlich aufgeschlüsselt. Falls der Schritt ein Befehl war, der in Powershell ausgeführt wurde, ist dessen Log und eventuelle Fehler ebenfalls enthalten.
 
 Falls die Ausführung von AzureLaunch abbricht, kann hier eine genauere Untersuchung der Fehlerursache vorgenommen werden.
+
+Falls im lokalen Deploymentmodus generierte Functions neu gestartet werden sollen, soche im Log nach 
