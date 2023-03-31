@@ -78,7 +78,7 @@ Die für die Verwendung der Anwendung wichtigen Untermenüs sind `Resource group
 ### Überprüfung der angegebenen Ressourcen
 Für die Ausführung der Anwendung wurde ein Name für eine Ressourcengruppe angegeben. Um diese zu finden, navigiere zu `Resource groups`. Dort sind alle Ressourcengruppen in der aktiven Subscription angegeben. In der Übersicht sollte der angegebene Name `example-resourcegroupname` aufgeführt sein. Darüber hinaus gibt es in Azure Default-Ressourcengruppen, die hier zwar nicht verwendet wurden. Diese können ignoriert werden.
 
-![](/images/demo-portal/demo-portal-resourcegroups.png) 
+![Portal Resourcengruppen](/images/demo-portal/demo-portal-resourcegroups.png) 
 
 Per Klick auf die gewünschte Ressourcengruppe navigiert man zu einer Ansicht, die alle in dieser Ressourcengruppe vorhandenen Ressourcen auflistet. Hier sind unsere Servicebusse und unsere Functionapps enthalten. 
 
