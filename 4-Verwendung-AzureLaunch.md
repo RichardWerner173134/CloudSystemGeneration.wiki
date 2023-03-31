@@ -1,20 +1,18 @@
-# Ausführung von AzureLaunch
-
-## Ausführung der Jar
+# Ausführung der Jar
 
 Die Anwendung wird über die Kommandozeile ausgeführt. Dazu ist [diese]() Datei herunterzuladen. Die enthaltene `jar` wird gestartet über folgenden Befehl:
 `java -jar GenerationProject-exec.jar --dest=<path-to-inputfile.json>` 
 
 Die Anwendung nimmt eine Json-Datei als Input, die die anzulegenden Azure-Resourcen als Verbindungsgraphen beschreibt. Der Parameter `--dest` ist dabei immer erforderlich und ist als absoluter Pfad anzugeben.
 
-## Format des Inputfiles
+# Format des Inputfiles
 
 Um die Anwendung auszuführen, muss zuerst eine `json` Datei erstellt werden. Die Datei hat 3 Bestandteile:
 * appConfig: Konfigurationen, die die Programmausführung beeinflusst
 * azAccount: Konfigurationen, die für alle Ressourcengenerierungen benötigt werden 
 * graph: Anzulegende Komponenten, dargestellt als Graph
 
-### appConfig
+## appConfig
 
 In diesem Objekt ist aktuell nur der Deploymentmodus enthalten. 
 
@@ -22,14 +20,14 @@ In diesem Objekt ist aktuell nur der Deploymentmodus enthalten.
 |-------|---------|-------------|
 | localDeploymentOnly | boolean | ja |
 
-#### localDeploymentOnly
+### localDeploymentOnly
 
 | Wert | Bedeutung |
 |------|-----------|
 | true | Azure FunctionApp Ressourcen werden nicht in der Cloud deployed, sondern nur lokal generiert und gestartet |
 | false | Azure FunctionApp Ressourcen werden in der Cloud deployed |
 
-### azAccount
+## azAccount
 
 In diesem Block sind Attribute enthalten, die bei jeder Ausführung erforderlich sind. Deren Werte werden für alle Ressourcen des Deployments benötigt.
 
@@ -40,24 +38,24 @@ In diesem Block sind Attribute enthalten, die bei jeder Ausführung erforderlich
 | appServicePlanName | String | ja |
 | servicePrincipalName | String | ja |
 
-#### resourceGroupName, appServicePlanName, servicePrincipalName
+### resourceGroupName, appServicePlanName, servicePrincipalName
 
 Die Anwendung verwendet diese Werte, um Azure Ressourcen mit diesem Namen anzulegen. Deshalb müssen die Regeln für Ressourcenbezeichnungen beachtet werden. Es wird empfohlen, sich eine Strategie für die Bezeichnung der Ressourcen auszudenken.
 
 [Hier](resourceGroupName) gibt es ausführlichere Informationen dazu. 
 
-#### resourceGroupLocation
+### resourceGroupLocation
 
 Der String muss in der Menge der von Azure unterstützten Regionen enthalten sein. Um diese abzufragen, führe folgenden Befehl in Powershell aus:
 `Get-AzLocation | select displayname, location`
 
-### graph
+## graph
 
 Dieser Block enthält zwei Objekte:
 * nodes
 * edges
 
-#### nodes
+### nodes
 
 Dieser Block enthält eine Liste von Knoten, die jeweils eine anzulegende Ressource repräsentieren. Ein Knoten ist jeweils ein Objekt, das einen frei wählbaren Namen und den Typ der Ressource enthält.
 
@@ -80,7 +78,7 @@ Die aktuell verfügbaren Knotentypen sind:
 Zu beachten ist, dass Knoten vom Typ Function App eine Codegeneration mit anschließendem Deployment zur Folge haben während alle anderen Knotentypen lediglich ein normales Deployment auslösen.
 Ausführlichere Informationen zu den verwendeten Typen [hier](/3-Grundlagen-in-der-Azure-Cloud.md).
 
-#### edges
+### edges
 
 Dieser Block enthält eine Liste von Kanten, die jeweils eine Verbindung von zwei Knoten repräsentiert. Jeder hier verwendete Knoten muss im Block `nodes` als `name` eines Knotens zu finden sein.
 

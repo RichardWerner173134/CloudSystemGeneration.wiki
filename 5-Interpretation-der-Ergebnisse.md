@@ -1,7 +1,7 @@
-
 In diesem Kapitel wird beschrieben, welche Ergebnisse AzureLaunch dem Nutzer bietet und wie diese zu interpretieren sind.
 
 # Überblick
+
 Nachdem AzureLaunch korrekt gestartet und ausgeführt wurde stehen dem Nutzer verschiedene Informationen zur Verfügung, um die Ergebnisse zu bewerten und zu verstehen.
 
 Auf der Kommandozeile wird während der Ausführung jeder Schritt in verkürzter Form dargestellt. Die Zwischenergebnisse sind in ausführlicher Form im `%temp%`-Verzeichnis in einer Log-Datei ausfgelistet. Außerdem sind in demselben Verzeichnis die generierten Functionapp-Projekte enthalten. Im Azure Portal kann sich der Nutzer die generierten Ergebnisse anschauen. Außerdem können die generierten Functionapps je nach Deploymentmodus lokal oder im Portal getestet werden.
@@ -71,7 +71,7 @@ Das Azure Portal ist eine grafische Oberfläche, die dem Anwender erlaubt, alle 
 
 Das Azure Portal ist über folgende URL erreichbar: `portal.azure.com` . Nachdem sich der Nutzer erfolgreich authentifiziert hat, sollte die Seite so aussehen:
 
-`![](/images/demo-portal)` TODO
+![Azure Portal](/images/azure-portal-home.PNG)
 
 Die für die Verwendung von AzureLaunch wichtigen Untermenüs sind `Resource groups` und `Azure Active Directore`. Die Sidebar erlaubt eine freie Navigation innerhalb der Ressourcen und allen verfügbaren Azure-Services.
 

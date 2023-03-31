@@ -1,8 +1,7 @@
-# AzureLaunch
 Dieses Projekt erlaubt es einem Nutzer, mit wenig Aufwand ein funktionierendes System in der Azure Cloud auzusetzen. 
 Das erzeugte System erlaubt es, einfach Ressourcen in der Cloud anzulegen und automatisch generierten Code zu deployen. 
 
-## Inhaltsangabe
+# Inhaltsangabe
 1. [Einleitende Worte](https://github.com/RichardWerner173134/AzureLaunch/wiki/1-Einleitende-Worte)
 1. [Installation](https://github.com/RichardWerner173134/AzureLaunch/wiki/2-Installation)
 1. [Grundlagen zur Microsoft Azure Cloud](https://github.com/RichardWerner173134/AzureLaunch/wiki/3-Grundlagen-in-der-Azure-Cloud)
