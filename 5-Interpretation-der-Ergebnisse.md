@@ -76,39 +76,46 @@ Das Azure Portal ist über folgende URL erreichbar: `portal.azure.com` . Nachdem
 Die für die Verwendung der Anwendung wichtigen Untermenüs sind `Resource groups` und `Azure Active Directore`. Die Sidebar erlaubt eine freie Navigation innerhalb der Ressourcen und allen verfügbaren Azure-Services.
 
 ### Überprüfung der angegebenen Ressourcen
+
 Für die Ausführung der Anwendung wurde ein Name für eine Ressourcengruppe angegeben. Um diese zu finden, navigiere zu `Resource groups`. Dort sind alle Ressourcengruppen in der aktiven Subscription angegeben. In der Übersicht sollte der angegebene Name `example-resourcegroupname` aufgeführt sein. Darüber hinaus gibt es in Azure Default-Ressourcengruppen, die hier zwar nicht verwendet wurden. Diese können ignoriert werden.
+![Portal Resourcengruppen](images/demo-portal/demo-portal-resourcegroups.png) 
 
-![Portal Resourcengruppen](/images/demo-portal/demo-portal-resourcegroups.png) 
-
-Per Klick auf die gewünschte Ressourcengruppe navigiert man zu einer Ansicht, die alle in dieser Ressourcengruppe vorhandenen Ressourcen auflistet. Hier sind unsere Servicebusse und unsere Functionapps enthalten. 
+Per Klick auf die gewünschte Ressourcengruppe navigiert man zu einer Ansicht, die alle in dieser Ressourcengruppe vorhandenen Ressourcen auflistet. Hier sind unsere Servicebusse und unsere Functionapps enthalten.
+![Angelegte Ressourcengruppe](images/demo-portal/demo-portal-resourcegroup-overview.PNG)
 
 Zu beachten ist, dass jeder Servicebus in einem Namespace existiert. Dieser Namespace ist ein logischer Container für Servicebusse. Um zu überprüfen, ob der Queue-Servicebus korrekt erzeugt wurde, navigiere in den `sbnsforexample-queue`. 
-TODO
+![Servicebus Queue - Namespace 1 Übersicht](images/demo-portal/sb-queue/demo-portal-sb-queue-namespace-overview.PNG)
+
 In der Sidebar gibt es den Unterpunkt `Entities`. Navigiere zu `Queues`. Darin sind alle Queues des Servicebus-Namespaces enthalten.
-TODO
+![Servicebus Queue - Queues](images/demo-portal/sb-queue/demo-portal-sb-queues.PNG)
+
 Wenn du auf den `example-queue` Servicebus klickst, werden dir Informationen dazu angezeigt.
-TODO
+![Servicebus Queue - Queue](images/demo-portal/sb-queue/demo-portal-sb-queue-overview.PNG)
+
 Soweit scheint die Servicebus-Queue korrekt erzeugt worden zu sein. 
 
 Navigiere zurück zu der Ressourcengruppe. Das geht über verschiedene Wege. Oben ist der Ressourcenpfad angezeigt. Dort kannst du auf `example-resourcegroupname` klicken. Falls du dich in Azure verlierst, kannst du immer über die Sidebar auf `Resource groups` klicken.
-TODO
+![Navigation zurück zur Ressourcengruppe](images/demo-portal/demo-portal-navigate-back-to-resourcegroup.PNG)
 
-Nun wollen wir den zweiten Servicebus überprüfen. Dazu klicke auf `sbnsforsbtopforexample-subscription` und wähle in der Sidebar `Topics` aus. Hier sollte das Topic `sbtopforexample-subscription` angezeigt werden. Klicke darauf. 
-TODO
+Nun wollen wir den zweiten Servicebus überprüfen. Dazu klicke auf `sbnsforsbtopforexample-subscription` und wähle in der Sidebar `Topics` aus. Hier sollte das Topic `sbtopforexample-subscription` angezeigt werden. 
+![Servicebus Pubsub - Topics](images/demo-portal/sb-pubsub/demo-portal-sb-pubsub-topics.PNG)
 
-Hier gibt es in der Sidebar den Unterpunkt `Subscriptions`. Darin ist unsere Subscription `example-subscription`, die wir im Input angegeben haben. Wähle diese aus. Nun haben wir herausgefunden, dass der zweite Servicebus ebenfalls korrekt angelegt wurde.
-TODO
+Klicke darauf. 
+Hier gibt es in der Sidebar den Unterpunkt `Subscriptions`. Darin ist unsere Subscription `example-subscription`, die wir im Input angegeben haben. Wähle diese aus. 
+![Servicebus Pubsub - Subscription](images/demo-portal/sb-pubsub/demo-portal-sb-pubsub-subscription.PNG)
+
+Nun haben wir herausgefunden, dass der zweite Servicebus ebenfalls korrekt angelegt wurde.
 
 Navigiere zurück zur Ressourcengruppe.
 
 Nun wollen wir die zwei Functionapps überprüfen. Navigiere zur Functionapp `exampletutorialfuncapp1`. 
-TODO
+![Functionapp1](images/demo-portal/functionapps/demo-portal-functionapp1-overview.PNG)
 
 In der Sidebar gibt es den Unterpunkt `Functions`. Darin sollten folgende Functions enthalten sein:
-TODO
+![Functionapp1 - Functions](images/demo-portal/functionapps/demo-portal-functionapp1-functions.PNG)
 
 Navigiere nun zurück zur Ressourcengruppe und überprüfe die zweite Functionapp `exampletutorialfuncapp2`. Unter `Functions` sollten folgende Elemente angezeigt werden:
-TODO
+![Functionsapp2 - Functions](images/demo-portal/functionapps/demo-portal-functionapp2-functions.PNG)
 
 Jetzt wissen wir mit Sicherheit, dass die von uns angegebenen Ressourcen korrekt angelegt wurden. 
 
@@ -117,11 +124,11 @@ Jetzt wissen wir mit Sicherheit, dass die von uns angegebenen Ressourcen korrekt
 In der Ressourcengruppe sind jedoch noch andere Komponenten enthalten. Woran liegt das?
 
 Es gibt für beide Functionapps jeweils eine Ressource mit dem Typ `Application Insights`. Die Application Insights sind eine Analyse-Ressource für die jeweilige Functionapp, die ermöglicht, Metriken und Logs der Functionapp bereitstellt. Hier können wir später die Funktionalität der Ressourcen überprüfen.
-TODO
+
 Des weiteren gibt es für jede Functionapp einen `Storage account`. Ein Storage Account ist eine Speicherressource, welche verschiedene Arten von Speicher beinhalten kann. Damit eine Functionapp gehostet werden kann, muss deren ausführbarer Inhalt in einem Storage account abgelegt werden.
-TODO
+
 Es gibt noch eine Ressource vom Typ `App Service plan`. Es ist möglich, Functionapps verschieden zu konfigurieren oder in einer gemeinsamen Konfiguration zusammenzufassen. Der App Service Plan enthält zum Beispiel Informationen über Pricing. Den Namen `example-aspname` haben wir in unserem Inputfile angegeben.
-TODO
+
 ## Testen der Functionapp Ressourcen
 
 Je nachdem, ob wir die Anwendung mit normalen oder lokalem Deploymentmodus gestartet haben, müssen wir die Ressourcen anders testen.
@@ -141,14 +148,14 @@ Nach Ausführung im normalen Deploymentmodus möchten wir nun unser System teste
 Hier wollten wir eine Functionapp mit dem Namen `exampletutorialfuncapp1`, die getriggert wird, sobald über die Subscription `example-subscription` eine Nachricht vorhanden ist. Diese wird von der Functionapp konsumiert, ist nach der Verarbeitung also nicht mehr auf dem Servicebus.
 
 Wir wollen nun eine Nachricht auf den Servicebus legen. Dazu öffnen wir einen zweiten Tab. Im ersten Tab navigieren wir zur Functionapp `exampletutorialfuncapp1` und zur Function `trigger1`. Unter `Monitor` und danach `Logs` können wir nun den Live-Log der Function verfolgen. 
-TODO
+![Functionapp1 - Trigger1 Log](images/test-normal-deploymentmode/test-normal-deploymentmode-empty-log.PNG)
 
 Im zweiten Tab navigieren wir zu der Servicebus Subscription `example-subscription`. Unter `Service Bus Explorer` kann man nun Nachrichten verteilen. Über `Send messages` öffnest du ein Fenster mit Textfeld. 
-TODO
+![Servicebus - Subscription Service Bus Explorer](images/test-normal-deploymentmode/test-normal-deploymentmode-pubsub-servicebusexplorer.PNG)
 
 Nachdem du hier eine beliebige Nachricht eingetragen hast, kannst du diese absenden. Wechsel nun den Tab. Jetzt solltest du hier eine geloggte Nachricht sehen. Du solltest darin auch den Inhalt deiner Nachricht finden.
 
-TODO
+![Functionapp1 - Trigger1 Log](images/test-normal-deploymentmode/test-normal-deploymentmode-pubsub-servicebus-log.PNG)
 
 Unsere Functionapp wurde also wie erwartet von einer einkommenden Nachricht getriggert.
 
@@ -174,9 +181,14 @@ Jetzt wollen wir die letzte Kante testen.
 }
 ```
 
-`exampletutorialfuncapp1` soll hier `exampletutorialfuncapp2` per http-get aufrufen. Öffne zum Testen die Functionapps in einem eigenen Tab. Die `exampletutorialfuncapp1` hat einen Trigger mit dem Namen `client1`. Dieser Trigger sendet bei Aktivierung einen Request an `exampletutorialfuncapp2`. Im Trigger gibt es den Button `Get Function Url`. Kopiere diese und öffne diese in einem neuen Tab im Browser. Es sollte folgende Antwort zu sehen sein: TODO
+`exampletutorialfuncapp1` soll hier `exampletutorialfuncapp2` per http-get aufrufen. Öffne zum Testen die Functionapps in einem eigenen Tab. Die `exampletutorialfuncapp1` hat einen Trigger mit dem Namen `client1`. Dieser Trigger sendet bei Aktivierung einen Request an `exampletutorialfuncapp2`. Im Trigger gibt es den Button `Get Function Url`. Kopiere diese. 
+![Functionapp1 - Client1 Url](images/test-normal-deploymentmode/test-normal-deploymentmode-functionapp1-client1-url.PNG)
+
+Öffne diese in einem neuen Tab im Browser. Es sollte folgende Antwort zu sehen sein: 
+![Functionapp1 - Client1 Result](images/test-normal-deploymentmode/test-normal-deploymentmode-functionapp1-client1-result.PNG)
 
 Im zweiten Tab navigierst du zur `exampletutorialfuncapp2` in die Function `trigger1` und schaust in den Log. Wiederhole nun den Request von `exampletutorialfuncapp1`. Es sollte hier eine Nachricht geloggt werden.
+![Functionapp2 - Trigger1 Log](images/test-normal-deploymentmode/test-normal-deploymentmode-functionapp2-trigger1-log.PNG)
 
 Was ist gerade passiert? 
 Du hast einen Get Request an `https://exampletutorialfuncapp1.azurewebsites.net/api/client1` also an Functionapp1 gestellt. Dieser Trigger ruft Functionapp2 unter `https://exampletutorialfuncapp2.azurewebsites.net/api/trigger1` auf. Der Aufruf ist ein Get Request und triggert Functionapp2. 
