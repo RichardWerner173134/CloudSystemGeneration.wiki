@@ -1,4 +1,195 @@
- 
+
+In diesem Kapitel wird beschrieben, welche Ergebnisse die Anwendung dem Ntuzer bietet und wie diese zu interpretieren sind.
+
+# Überblick
+Nachdem die Anwendung korrekt gestartet und ausgeführt wurde stehen dem Nutzer verschiedene Informationen zur Verfügung, um die Ergebnisse zu bewerten und zu verstehen.
+
+Auf der Kommandozeile wird während der Ausführung jeder Schritt in verkürzter Form dargestellt. Die Zwischenergebnisse sind in ausführlicher Form im `%temp%`-Verzeichnis in einer Log-Datei ausfgelistet. Außerdem sind in demselben Verzeichnis die generierten Functionapp-Projekte enthalten. Im Azure Portal kann sich der Nutzer die generierten Ergebnisse anschauen. Außerdem können die generierten Functionapps je nach Deploymentmodus lokal oder im Portal getestet werden.
+
+Wir gehen für die Betrachtung der Ergebnisse davon aus, dass folgender Input verwendet wurde:
+
+`{
+	"appConfig": {
+		"localDeploymentOnly": false
+	},
+	"azAccount": {
+		"resourceGroupName": "example-resourcegroupname",
+		"resourceGroupLocation": "westus",
+		"appServicePlanName": "example-aspname",
+		"servicePrincipalName": "example-serviceprincipal"
+	},
+	"graph": {
+		"nodes": [
+			{
+				"name": "example-subscription",
+				"type": "Microsoft.ServiceBus/namespaces/topics/Subscriptions"
+			},
+			{
+				"name": "example-queue",
+				"type": "Microsoft.ServiceBus/namespaces/queues"
+			},
+			{
+				"name": "example-rwtutorial-funcapp1",
+				"type": "Microsoft.Web/sites"
+			},
+			{
+				"name": "example-rwtutorial-funcapp2",
+				"type": "Microsoft.Web/sites"
+			}
+		],
+		"edges": [
+			{
+				"node1": "example-subscription",
+				"node2": "example-rwtutorial-funcapp1",
+				"type": "read"
+			},
+			{
+				"node1": "example-queue",
+				"node2": "example-rwtutorial-funcapp1",
+				"type": "read"
+			},
+			{
+				"node1": "example-rwtutorial-funcapp1",
+				"node2": "example-rwtutorial-funcapp2",
+				"type": "http-get"
+			}
+		]
+	}
+}`
+
+Hier sind vier Komponenten angegeben: 
+* 1 Servicebus, der per Publish-Subscript Nachrichten verteilen kann
+* 1 Servicebus, der Nachrichten aus einer Queue verteilen kann
+* 1 Functionapp, die beide Servicebusse konsumiert
+* 1 Functionapp, die mit der anderen Functionapp über `http-get` verbunden ist
+
+## Betrachtung der generierten Azure Ressourcen im Azure Portal
+
+Das Azure Portal ist eine grafische Oberfläche, die dem Anwender erlaubt, alle Ressourcen zu verwalten. Ausführliche Informationen zum Azure Portal sind [hier](https://learn.microsoft.com/de-de/azure/azure-portal/azure-portal-overview) zu finden.
+
+Das Azure Portal ist über folgende URL erreichbar: `portal.azure.com` . Nachdem sich der Nutzer erfolgreich authentifiziert hat, sollte die Seite so aussehen:
+TODO
+
+Die für die Verwendung der Anwendung wichtigen Untermenüs sind `Resource groups` und `Azure Active Directore`. Die Sidebar erlaubt eine freie Navigation innerhalb der Ressourcen und allen verfügbaren Azure-Services.
+
+### Überprüfung der angegebenen Ressourcen
+Für die Ausführung der Anwendung wurde ein Name für eine Ressourcengruppe angegeben. Um diese zu finden, navigiere zu `Resource groups`. Dort sind alle Ressourcengruppen in der aktiven Subscription angegeben. In der Übersicht sollte der angegebene Name `example-resourcegroupname` aufgeführt sein. Darüber hinaus gibt es in Azure Default-Ressourcengruppen, die hier zwar nicht verwendet wurden. Diese können ignoriert werden.
+
+TODO 
+
+Per Klick auf die gewünschte Ressourcengruppe navigiert man zu einer Ansicht, die alle in dieser Ressourcengruppe vorhandenen Ressourcen auflistet. Hier sind unsere Servicebusse und unsere Functionapps enthalten. 
+
+Zu beachten ist, dass jeder Servicebus in einem Namespace existiert. Dieser Namespace ist ein logischer Container für Servicebusse. Um zu überprüfen, ob der Queue-Servicebus korrekt erzeugt wurde, navigiere in den `sbnsforexample-queue`. 
+TODO
+In der Sidebar gibt es den Unterpunkt `Entities`. Navigiere zu `Queues`. Darin sind alle Queues des Servicebus-Namespaces enthalten.
+TODO
+Wenn du auf den `example-queue` Servicebus klickst, werden dir Informationen dazu angezeigt.
+TODO
+Soweit scheint die Servicebus-Queue korrekt erzeugt worden zu sein. 
+
+Navigiere zurück zu der Ressourcengruppe. Das geht über verschiedene Wege. Oben ist der Ressourcenpfad angezeigt. Dort kannst du auf `example-resourcegroupname` klicken. Falls du dich in Azure verlierst, kannst du immer über die Sidebar auf `Resource groups` klicken.
+TODO
+
+Nun wollen wir den zweiten Servicebus überprüfen. Dazu klicke auf `sbnsforsbtopforexample-subscription` und wähle in der Sidebar `Topics` aus. Hier sollte das Topic `sbtopforexample-subscription` angezeigt werden. Klicke darauf. 
+TODO
+
+Hier gibt es in der Sidebar den Unterpunkt `Subscriptions`. Darin ist unsere Subscription `example-subscription`, die wir im Input angegeben haben. Wähle diese aus. Nun haben wir herausgefunden, dass der zweite Servicebus ebenfalls korrekt angelegt wurde.
+TODO
+
+Navigiere zurück zur Ressourcengruppe.
+
+Nun wollen wir die zwei Functionapps überprüfen. Navigiere zur Functionapp `exampletutorialfuncapp1`. 
+TODO
+
+In der Sidebar gibt es den Unterpunkt `Functions`. Darin sollten folgende Functions enthalten sein:
+TODO
+
+Navigiere nun zurück zur Ressourcengruppe und überprüfe die zweite Functionapp `exampletutorialfuncapp2`. Unter `Functions` sollten folgende Elemente angezeigt werden:
+TODO
+
+Jetzt wissen wir mit Sicherheit, dass die von uns angegebenen Ressourcen korrekt angelegt wurden. 
+
+### Weitere angelegte Ressourcen
+
+In der Ressourcengruppe sind jedoch noch andere Komponenten enthalten. Woran liegt das?
+
+Es gibt für beide Functionapps jeweils eine Ressource mit dem Typ `Application Insights`. Die Application Insights sind eine Analyse-Ressource für die jeweilige Functionapp, die ermöglicht, Metriken und Logs der Functionapp bereitstellt. Hier können wir später die Funktionalität der Ressourcen überprüfen.
+TODO
+Des weiteren gibt es für jede Functionapp einen `Storage account`. Ein Storage Account ist eine Speicherressource, welche verschiedene Arten von Speicher beinhalten kann. Damit eine Functionapp gehostet werden kann, muss deren ausführbarer Inhalt in einem Storage account abgelegt werden.
+TODO
+Es gibt noch eine Ressource vom Typ `App Service plan`. Es ist möglich, Functionapps verschieden zu konfigurieren oder in einer gemeinsamen Konfiguration zusammenzufassen. Der App Service Plan enthält zum Beispiel Informationen über Pricing. Den Namen `example-aspname` haben wir in unserem Inputfile angegeben.
+TODO
+## Testen der Functionapp Ressourcen
+
+Je nachdem, ob wir die Anwendung mit normalen oder lokalem Deploymentmodus gestartet haben, müssen wir die Ressourcen anders testen.
+
+### Normaler Deploymentmodus
+
+Nach Ausführung im normalen Deploymentmodus möchten wir nun unser System testen. Dazu schauen wir uns nacheinander alle drei im Graphen hinterlegten Kanten an.
+
+`
+{
+	"node1": "example-subscription",
+	"node2": "exampletutorialfuncapp1",
+	"type": "read"
+}`
+
+Hier wollten wir eine Functionapp mit dem Namen `exampletutorialfuncapp1`, die getriggert wird, sobald über die Subscription `example-subscription` eine Nachricht vorhanden ist. Diese wird von der Functionapp konsumiert, ist nach der Verarbeitung also nicht mehr auf dem Servicebus.
+
+Wir wollen nun eine Nachricht auf den Servicebus legen. Dazu öffnen wir einen zweiten Tab. Im ersten Tab navigieren wir zur Functionapp `exampletutorialfuncapp1` und zur Function `trigger1`. Unter `Monitor` und danach `Logs` können wir nun den Live-Log der Function verfolgen. 
+TODO
+
+Im zweiten Tab navigieren wir zu der Servicebus Subscription `example-subscription`. Unter `Service Bus Explorer` kann man nun Nachrichten verteilen. Über `Send messages` öffnest du ein Fenster mit Textfeld. 
+TODO
+
+Nachdem du hier eine beliebige Nachricht eingetragen hast, kannst du diese absenden. Wechsel nun den Tab. Jetzt solltest du hier eine geloggte Nachricht sehen. Du solltest darin auch den Inhalt deiner Nachricht finden.
+
+TODO
+
+Unsere Functionapp wurde also wie erwartet von einer einkommenden Nachricht getriggert.
+
+Nun wollen wir diese Kante testen:
+
+`{
+	"node1": "example-queue",
+	"node2": "exampletutorialfuncapp1",
+	"type": "read"
+}`
+
+Um den zweiten Servicebus zu testen gehst du genauso vor. Navigiere in einem Tab in der `exampletutorialfuncapp1` zur Function `trigger2` und öffne den Log. Im zweiten Tab navigierst du zum Service Bus Explorer der `example-queue` und sendest eine beliebige Nachricht. Im Log der Function sollte diese ebenfalls auftauchen.
+
+Jetzt wollen wir die letzte Kante testen.
+
+`{
+	"node1": "exampletutorialfuncapp1",
+	"node2": "exampletutorialfuncapp2",
+	"type": "http-get"
+}`
+
+`exampletutorialfuncapp1` soll hier `exampletutorialfuncapp2` per http-get aufrufen. Öffne zum Testen die Functionapps in einem eigenen Tab. Die `exampletutorialfuncapp1` hat einen Trigger mit dem Namen `client1`. Dieser Trigger sendet bei Aktivierung einen Request an `exampletutorialfuncapp2`. Im Trigger gibt es den Button `Get Function Url`. Kopiere diese und öffne diese in einem neuen Tab im Browser. Es sollte folgende Antwort zu sehen sein: TODO
+
+Im zweiten Tab navigierst du zur `exampletutorialfuncapp2` in die Function `trigger1` und schaust in den Log. Wiederhole nun den Request von `exampletutorialfuncapp1`. Es sollte hier eine Nachricht geloggt werden.
+
+Was ist gerade passiert? 
+Du hast einen Get Request an `https://exampletutorialfuncapp1.azurewebsites.net/api/client1` also an Functionapp1 gestellt. Dieser Trigger ruft Functionapp2 unter `https://exampletutorialfuncapp2.azurewebsites.net/api/trigger1` auf. Der Aufruf ist ein Get Request und triggert Functionapp2. 
+
+Beide Functionapps sind also über diese Schnittstelle miteinander verbunden.
+
+### Lokaler Deploymentmodus
+
+## Betrachtung der generierten Functionapp Projekte 
+
+## Logs
+
+### Kurzer Log auf der Kommandozeile
+
+### Ausführlicher Log im Tempverzeichnis
+
+
+
+
+
+
 * Output-Log des Programms
   * Ausgeführte Schritte
   * Zeitliche Abfolge
