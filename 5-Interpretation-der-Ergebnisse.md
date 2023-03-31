@@ -69,9 +69,9 @@ Hier sind vier Komponenten angegeben:
 
 Das Azure Portal ist eine grafische Oberfläche, die dem Anwender erlaubt, alle Ressourcen zu verwalten. Ausführliche Informationen zum Azure Portal sind [hier](https://learn.microsoft.com/de-de/azure/azure-portal/azure-portal-overview) zu finden.
 
-Das Azure Portal ist über folgende URL erreichbar: `portal.azure.com` . Nachdem sich der Nutzer erfolgreich authentifiziert hat, sollte die Seite so aussehen:
+Das Azure Portal ist über folgende URL erreichbar: [portal.azure.com](http://portal.azure.com). Nachdem sich der Nutzer erfolgreich authentifiziert hat, sollte die Seite so aussehen:
 
-![Azure Portal](/images/azure-portal-home.PNG)
+![Azure Portal](images/azure-portal-home.PNG)
 
 Die für die Verwendung von AzureLaunch wichtigen Untermenüs sind `Resource groups` und `Azure Active Directore`. Die Sidebar erlaubt eine freie Navigation innerhalb der Ressourcen und allen verfügbaren Azure-Services.
 
@@ -89,13 +89,15 @@ Zu beachten ist, dass jeder Servicebus in einem Namespace existiert. Dieser Name
 In der Sidebar gibt es den Unterpunkt `Entities`. Navigiere zu `Queues`. Darin sind alle Queues des Servicebus-Namespaces enthalten.
 ![Servicebus Queue - Queues](images/demo-portal/sb-queue/demo-portal-sb-queues.PNG)
 
-Wenn du auf den `example-queue` Servicebus klickst, werden dir Informationen dazu angezeigt.
+Nach einem Klick auf `example-queue` Servicebus werden folgende Informationen dazu angezeigt.
 ![Servicebus Queue - Queue](images/demo-portal/sb-queue/demo-portal-sb-queue-overview.PNG)
 
 Soweit scheint die Servicebus-Queue korrekt erzeugt worden zu sein. 
 
-Navigiere zurück zu der Ressourcengruppe. Das geht über verschiedene Wege. Oben ist der Ressourcenpfad angezeigt. Dort kannst du auf `example-resourcegroupname` klicken. Falls du dich in Azure verlierst, kannst du immer über die Sidebar auf `Resource groups` klicken.
+Navigiere zurück zu der Ressourcengruppe. Das geht über verschiedene Wege. Oben ist der Ressourcenpfad angezeigt. Klicke dort auf `example-resourcegroupname`. 
 ![Navigation zurück zur Ressourcengruppe](images/demo-portal/demo-portal-navigate-back-to-resourcegroup.PNG)
+
+Falls man sich in Azure verliert, kommt man immer über die Sidebar über `Resource groups` zurück zu den Ressourcengruppen.
 
 Nun wollen wir den zweiten Servicebus überprüfen. Dazu klicke auf `sbnsforsbtopforexample-subscription` und wähle in der Sidebar `Topics` aus. Hier sollte das Topic `sbtopforexample-subscription` angezeigt werden. 
 ![Servicebus Pubsub - Topics](images/demo-portal/sb-pubsub/demo-portal-sb-pubsub-topics.PNG)
@@ -123,7 +125,7 @@ Jetzt wissen wir mit Sicherheit, dass die von uns angegebenen Ressourcen korrekt
 
 In der Ressourcengruppe sind jedoch noch andere Komponenten enthalten. Woran liegt das?
 
-Es gibt für beide Functionapps jeweils eine Ressource mit dem Typ `Application Insights`. Die Application Insights sind eine Analyse-Ressource für die jeweilige Functionapp, die ermöglicht, Metriken und Logs der Functionapp bereitstellt. Hier können wir später die Funktionalität der Ressourcen überprüfen.
+Es gibt für beide Functionapps jeweils eine Ressource mit dem Typ `Application Insights`. Die Application Insights sind eine Analyse-Ressource für die jeweilige Functionapp, die Metriken und Logs der Functionapp bereitstellt. Hier können wir später die Funktionalität der Ressourcen überprüfen.
 
 Des weiteren gibt es für jede Functionapp einen `Storage account`. Ein Storage Account ist eine Speicherressource, welche verschiedene Arten von Speicher beinhalten kann. Damit eine Functionapp gehostet werden kann, muss deren ausführbarer Inhalt in einem Storage account abgelegt werden.
 
@@ -150,10 +152,10 @@ Hier wollten wir eine Functionapp mit dem Namen `exampletutorialfuncapp1`, die g
 Wir wollen nun eine Nachricht auf den Servicebus legen. Dazu öffnen wir einen zweiten Tab. Im ersten Tab navigieren wir zur Functionapp `exampletutorialfuncapp1` und zur Function `trigger1`. Unter `Monitor` und danach `Logs` können wir nun den Live-Log der Function verfolgen. 
 ![Functionapp1 - Trigger1 Log](images/test-normal-deploymentmode/test-normal-deploymentmode-empty-log.PNG)
 
-Im zweiten Tab navigieren wir zu der Servicebus Subscription `example-subscription`. Unter `Service Bus Explorer` kann man nun Nachrichten verteilen. Über `Send messages` öffnest du ein Fenster mit Textfeld. 
+Im zweiten Tab navigieren wir zu der Servicebus Subscription `example-subscription`. Unter `Service Bus Explorer` kann man nun Nachrichten verteilen. Über `Send messages` öffnet man ein Fenster mit Textfeld. 
 ![Servicebus - Subscription Service Bus Explorer](images/test-normal-deploymentmode/test-normal-deploymentmode-pubsub-servicebusexplorer.PNG)
 
-Nachdem du hier eine beliebige Nachricht eingetragen hast, kannst du diese absenden. Wechsel nun den Tab. Jetzt solltest du hier eine geloggte Nachricht sehen. Du solltest darin auch den Inhalt deiner Nachricht finden.
+Tippe eine beliebige Nachricht in das Textfeld und sende sie ab. Wechsel nun den Tab. Hier ist nun eine geloggte Nachricht zu sehen, die den Text enthält, den wir aus dem Service Bus Explorer versendet haben.
 
 ![Functionapp1 - Trigger1 Log](images/test-normal-deploymentmode/test-normal-deploymentmode-pubsub-servicebus-log.PNG)
 
@@ -169,7 +171,7 @@ Nun wollen wir diese Kante testen:
 }
 ```
 
-Um den zweiten Servicebus zu testen gehst du genauso vor. Navigiere in einem Tab in der `exampletutorialfuncapp1` zur Function `trigger2` und öffne den Log. Im zweiten Tab navigierst du zum Service Bus Explorer der `example-queue` und sendest eine beliebige Nachricht. Im Log der Function sollte diese ebenfalls auftauchen.
+Um den zweiten Servicebus zu testen gehen wir genauso vor. Navigiere in einem Tab in der `exampletutorialfuncapp1` zur Function `trigger2` und öffne den Log. Navigiere im zweiten Tab zum Service Bus Explorer der `example-queue` und sende eine beliebige Nachricht. Im Log der Function sollte diese ebenfalls auftauchen.
 
 Jetzt wollen wir die letzte Kante testen.
 
@@ -187,11 +189,11 @@ Jetzt wollen wir die letzte Kante testen.
 Öffne diese in einem neuen Tab im Browser. Es sollte folgende Antwort zu sehen sein: 
 ![Functionapp1 - Client1 Result](images/test-normal-deploymentmode/test-normal-deploymentmode-functionapp1-client1-result.PNG)
 
-Im zweiten Tab navigierst du zur `exampletutorialfuncapp2` in die Function `trigger1` und schaust in den Log. Wiederhole nun den Request von `exampletutorialfuncapp1`. Es sollte hier eine Nachricht geloggt werden.
+Navigiere im zweiten Tab zur `exampletutorialfuncapp2` in die Function `trigger1` und schau in den Log. Wiederhole nun den Request von `exampletutorialfuncapp1`. Es sollte hier eine Nachricht geloggt werden.
 ![Functionapp2 - Trigger1 Log](images/test-normal-deploymentmode/test-normal-deploymentmode-functionapp2-trigger1-log.PNG)
 
 Was ist gerade passiert? 
-Du hast einen Get Request an `https://exampletutorialfuncapp1.azurewebsites.net/api/client1` also an Functionapp1 gestellt. Dieser Trigger ruft Functionapp2 unter `https://exampletutorialfuncapp2.azurewebsites.net/api/trigger1` auf. Der Aufruf ist ein Get Request und triggert Functionapp2. 
+Wir haben einen Get Request an `https://exampletutorialfuncapp1.azurewebsites.net/api/client1` also an Functionapp1 gestellt. Dieser Trigger ruft Functionapp2 unter `https://exampletutorialfuncapp2.azurewebsites.net/api/trigger1` auf. Der Aufruf ist ein Get Request und triggert Functionapp2. 
 
 Beide Functionapps sind also über diese Schnittstelle miteinander verbunden.
 
@@ -203,12 +205,12 @@ Im lokalen Deploymentmodus öffnet sich für beide Functionapps jeweils eine Pow
 
 Man sieht hier auch die angebotenen Endpunkte. Nachdem beide Anwendungen erfolgreich gestartet worden, können die Nachrichten auf den Servicebus gelegt werden. Anstatt im Portal nach dem Function Log zu suchen, sieht man den Log im geöffneten Log Powershell Fenster.
 
-Der Aufruf des Triggers für die Http-Schnittstelle erfolgt ebenfalls über den Browser (oder natürlich per Postman). Die zu verwendende URL ist nach Start der Anwendung zu sehen. Für denselben Aufruf, den wir im normalen Deploymentmodus ausgeführt haben, wird der `client1` Endpunkt gewählt. 
+Der Aufruf des Triggers für die Http-Schnittstelle erfolgt ebenfalls über den Browser (oder natürlich über Postman). Die zu verwendende URL ist nach Start der Anwendung zu sehen. Für denselben Aufruf, den wir im normalen Deploymentmodus ausgeführt haben, wird der `client1` Endpunkt gewählt. 
 ![Lokaler Deploymentmodus - Startup](images/test-local-deploymentmode/test-local-deploymentmode-powershell-startup.PNG)
 
 ## Betrachtung der generierten Functionapp Projekte 
 
-Nachdem AzureLaunch ausgeführt wurde, sind die generierten Projekte im Tempverzeichnis zu finden. Das Tempverzeichnis findest du im Dateiexplorer, wenn du `%temp%` in die Kopfzeile eingibst und bestätigst. In diesem Verzeichnis gibt es einen Ordner `azure-generated-files`. 
+Nachdem AzureLaunch ausgeführt wurde, sind die generierten Projekte im Tempverzeichnis zu finden. Das Tempverzeichnis ist im Dateiexplorer zu finden, indem man `%temp%` in die Kopfzeile eingibt und bestätigt. In diesem Verzeichnis gibt es einen Ordner `azure-generated-files`. 
 
 In diesem Ordner befinden sich für jede Functionapp ein Ordner sowie eine Datei `logOutput.txt`. 
 
@@ -228,7 +230,6 @@ Für das Deployment werden diese Verbindungen aus der `pom.xml` verwendet. Für 
 ### Kurzer Log auf der Kommandozeile
 
 Während der Ausführung per Kommandozeile werdem dem Nutzer die einzelnen Schritte geloggt. Ein solcher Schritt beginnt mit `Taskname: ` und enthält eine kurze Beschreibung des Tasks, sowie einen ExitCode.
-
 
 ### Ausführlicher Log im Tempverzeichnis
 

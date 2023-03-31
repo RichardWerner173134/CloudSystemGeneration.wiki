@@ -1,6 +1,8 @@
 # Ausführung der Jar
 
-Die Anwendung wird über die Kommandozeile ausgeführt. Dazu ist [diese]() Datei herunterzuladen. Die enthaltene `jar` wird gestartet über folgenden Befehl:
+Die Anwendung wird über die Kommandozeile ausgeführt. Dazu ist die ausführbare Datei als Archiv von [hier](https://github.com/RichardWerner173134/AzureLaunch/actions) herunterzuladen. Der Link führt auf die Github-Actions Pipelines dieses Projektes. Man kann den neuesten Pipeline-Run auswählen und das Artifakt herunterladen. 
+
+Die im Archiv enthaltene `jar` wird gestartet über folgenden Befehl:
 `java -jar GenerationProject-exec.jar --dest=<path-to-inputfile.json>` 
 
 Die Anwendung nimmt eine Json-Datei als Input, die die anzulegenden Azure-Resourcen als Verbindungsgraphen beschreibt. Der Parameter `--dest` ist dabei immer erforderlich und ist als absoluter Pfad anzugeben.
@@ -49,6 +51,8 @@ Die Anwendung verwendet diese Werte, um Azure Ressourcen mit diesem Namen anzule
 Der String muss in der Menge der von Azure unterstützten Regionen enthalten sein. Um diese abzufragen, führe folgenden Befehl in Powershell aus:
 `Get-AzLocation | select displayname, location`
 
+Empfohlene Standardwerte sind: `westus` oder `europe`. Jeder Wert repräsentiert ein Azure Rechencenter, welches die Ressourcen als Hardware zur Verfügung stellt.
+
 ## graph
 
 Dieser Block enthält zwei Objekte:
@@ -76,7 +80,7 @@ Die aktuell verfügbaren Knotentypen sind:
 | Function App            | Microsoft.Web/sites                                  |
 
 Zu beachten ist, dass Knoten vom Typ Function App eine Codegeneration mit anschließendem Deployment zur Folge haben während alle anderen Knotentypen lediglich ein normales Deployment auslösen.
-Ausführlichere Informationen zu den verwendeten Typen [hier](/3-Grundlagen-in-der-Azure-Cloud.md).
+Ausführlichere Informationen zu den verwendeten Typen findet man [hier](/3-Grundlagen-in-der-Azure-Cloud.md).
 
 ### edges
 
@@ -108,5 +112,3 @@ Der Wert des Attributs `type` muss also je nach Typ der `nodes` gewählt werden:
 | `Compute` und `Compute` | http-post | Http-Post-Client für `node1`, Http-Post-Endpunkt für `node2`  | ja |
 | `Compute` und `Non-Compute` | read | Trigger für `Compute` Ressource | ja |
 | `Compute` und `Non-Compute` | write | Bindung für `Compute` Ressource | nein |
-
-Mehr zu Trigger und Bindungen [hier](/3-Grundlagen-in-der-Azure-Cloud.md).
