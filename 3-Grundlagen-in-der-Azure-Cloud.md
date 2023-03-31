@@ -1,12 +1,14 @@
 Der Nutzer von AzureLaunch sollte ausgewählte Konzepte im Umgang mit Cloud-Systemen verstehen. Zuerst werden hier Konzepte erklärt, die vom Cloudanbieter unabhängig sind. Danach werden die Azure-spezifische Grundlagen erläutert. 
 
-# Ressource
+# Grundlagen - Cloud
+
+## Ressource
 
 Sucht man nach Erklärungen und Definitionen von Clouds, trifft man unweigerlich auf den Begriff "Ressource". Dieser stellt ein zentrales Konzept in Cloudsystemen dar. 
 In Cloudsystemen bezeichnet man eine Entität als Ressource, wenn sie durch den Cloudanbieter verwaltet wird. Diese Definition ist sehr allgemein und kann sehr viele Entitäten einschließen: ein virtueller Computer, ein Speicherkonto oder ein Servicebus sind Beispiele dafür. 
 Solche Ressourcen sind hierarchisch organisiert. Der Cloudanbieter bietet Entwicklern Schnittstellen an, um diese Ressourcen zu verwalten.
 
-# Klassifizieren von Clouds
+## Klassifizieren von Clouds
 
 Cloudsysteme können in verschiedenen Hinsichten klassifiziert werden. Eine ausführliche Erklärung von Microsoft ist [hier](https://azure.microsoft.com/de-de/resources/cloud-computing-dictionary/what-is-cloud-computing) zu finden.
 
@@ -22,7 +24,7 @@ Nach starker Vereinfachung kann man Microservice-Komponenten in drei Gruppen unt
 
 Eine ausführliche Beschreibung findet man [hier](https://learn.microsoft.com/de-de/azure/architecture/guide/).
 
-# Grundlagen Azure
+# Grundlagen - Azure
 
 ## Ressourcenorganisation
 
