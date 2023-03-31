@@ -119,6 +119,17 @@ In der Sidebar gibt es den Unterpunkt `Functions`. Darin sollten folgende Functi
 Navigiere nun zurück zur Ressourcengruppe und überprüfe die zweite Functionapp `exampletutorialfuncapp2`. Unter `Functions` sollten folgende Elemente angezeigt werden:
 ![Functionsapp2 - Functions](images/demo-portal/functionapps/demo-portal-functionapp2-functions.PNG)
 
+Zum Schluss überprüfen wir noch den ServicePrincipal. Dieser ist eine Ressource, über die AzureLaunch sich gegenüber dem Azure Resource Manager authentifiziert. Ohne diese Berechtigung ist AzureLaunch nicht autorisiert, die generierten Functionapps zu deployen. In der Sidebar gibt es das Untermenü `Azure Active Directory`. In der nun sichtbaren Sidebar gibt es einen Unterpunkt `App registrations`. Hier sollte die Ressource mit dem Namen `example-serviceprincipal` aufgelistet sein. 
+![Serviceprincipal](images/demo-portal/service-principal.PNG)
+
+Nun müssen wir nachschauen, ob dieser eben angelegte Service Principal auch berechtigt ist, Functionapps zu deployen. Dazu navigieren wir zu unserer Subscription. Verwende die Suchleiste und suche nach `subscriptions` und wähle deine Subscription aus. Navigiere über die Sidebar zu `Acces control (IAM)`. Hier gibt es einen Reiter `Role assignments`. Dort sollte der Service Principal mit dem Namen `example-serviceprincipal` angezeigt werden (mit der Rolle Owner).
+![RBAC](images/demo-portal/serviceprincipal-rbac.PNG)
+
+Was bedeutet das? 
+
+Das Azure Active Directory ist ein Identitätsdienst, der rollenbasiert Berechtigungen an Nutzer oder Nutzergruppen verteilen kann. Da die Ressourcenstruktur hierarchisch organisiert ist, kann man solche Berechtigungen auf verschiedenen Ebenen verteilen. Wir haben den Service Principal auf Subscription-Ebene als Owner eingetragen, womit er für automatisierte Deployments authorisiert ist.
+Ausführlichere Informationen zu rollenbasierter Zugriffststeuerung (Role Based Access Control - RBAC) ist [hier](https://learn.microsoft.com/de-de/azure/role-based-access-control/overview) zu finden.
+
 Jetzt wissen wir mit Sicherheit, dass die von uns angegebenen Ressourcen korrekt angelegt wurden. 
 
 ### Weitere angelegte Ressourcen
@@ -215,13 +226,18 @@ Nachdem AzureLaunch ausgeführt wurde, sind die generierten Projekte im Tempverz
 In diesem Ordner befinden sich für jede Functionapp ein Ordner sowie eine Datei `logOutput.txt`. 
 
 Beide Projektordner können mit einer Entwicklungsumgebung geöffnet werden. Das Projekt für `exampletutorialfuncapp1` sieht so aus:
-![Project Functionapp1](images/generated-code/Functionapp1%20-%20project.PNG)
+![Project Functionapp1](images/generated-code/Functionapp1-project.PNG)
 
-Im Source-Verzeichnis befindet sich der Code für die Functions. Beachte die (von IDEA IntelliJ gelb dargestellten) Annotationen. Die Annotation `@FunctionName` über der Funktionssignatur enthält einen innerhalb des Projekts eindeutigen Namen. Die Annotationen für die Trigger zeigen, welchen Triggertyp verwendet wird.
+Im Source-Verzeichnis befindet sich der Code für die Functions. 
+
+Hinweis: Der generierte Code ist unter Umständen nicht formatiert. Das kann durch eine geeignete Entwicklungsumgebung übernommen werden, um den Code besser lesen zu können (zum Beispiel `Alt+Shift+L` in IDEA IntelliJ). Da es auch ohne optisch ansprechende Formatierung gültiger Java-Quellcode ist, stört es den Compiler natürlich nicht.
+
+Beachte die (von IDEA IntelliJ gelb dargestellten) Annotationen. Die Annotation `@FunctionName` über der Funktionssignatur enthält einen innerhalb des Projekts eindeutigen Namen. Die Annotationen für die Trigger zeigen, welchen Triggertyp verwendet wird.
+![Function Code](images/generated-code/Functionapp1-code.PNG)
 
 Die Datei `pom.xml` im Rootverzeichnis ist ebenfalls interessant. Die Datei definiert ein Maven-Projekt. Hier stehen Metadaten des Projekts (`<groupId>, <artifactId>, <version>, ...`), Abhängigkeiten (`<dependency>`) und auch Informationen über das Deployment. Für das Deployment wird das Plugin `azure-functions-maven-plugin` verwendet. Unter build -> plugins -> azure-functions-maven-plugin siehst du, wie zum Beispiel Ressourcengruppenname und Appserviceplanname angegeben werden.
 
-Im XML-Tag `appSettings` sind die Verbindungen angegeben, die Functionapp1 braucht, um mit anderen Komponenten zu kommunizieren. Die Verbindungen sind als Key-Value Paare abgelegt.
+Im XML-Tag `appSettings` sind die Verbindungen angegeben, die Functionapp1 braucht, um mit anderen Komponenten zu kommunizieren. Die Verbindungen sind als Key-Value Paare abgelegt. Auch die Authentifizierung als Service Principal ist hier zu finden.
 
 Für das Deployment werden diese Verbindungen aus der `pom.xml` verwendet. Für das lokale Betreiben der Functionapps wird die Datei `local.settings.json` verwendet. Diese Datei befindet sich im Rootverzeichnis des Functionapp-Projekts.
 
